@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="DropChat - Instant local P2P encrypted chat">
+  <defs>
+    <radialGradient id="glow" cx="28%" cy="18%" r="85%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" fill="#000000"/>
+  <rect width="1200" height="320" fill="url(#glow)"/>
+
+  <!-- Glass panel with wordmark -->
+  <rect x="60" y="58" width="640" height="204" rx="32" fill="url(#sheen)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="92" y1="59.5" x2="668" y2="59.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+
+  <text x="100" y="170" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="600" letter-spacing="-2" fill="#FAFAFA">DropChat</text>
+  <text x="102" y="208" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#FAFAFA" fill-opacity="0.6">Instant local P2P encrypted chat</text>
+
+  <!-- Encryption badge -->
+  <rect x="102" y="228" width="282" height="30" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="243" y="248" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1" fill="#FAFAFA" fill-opacity="0.75">E2EE • AES-256-GCM + WebRTC</text>
+
+  <!-- Radar -->
+  <g transform="translate(900,160)" fill="none" stroke="#FFFFFF">
+    <circle r="160" stroke-opacity="0.10" stroke-width="1"/>
+    <circle r="110" stroke-opacity="0.13" stroke-width="1"/>
+    <circle r="60" stroke-opacity="0.16" stroke-width="1"/>
+    <circle r="26" stroke-opacity="0.30" stroke-width="1"/>
+  </g>
+
+  <!-- Link from own device to a peer -->
+  <line x1="900" y1="160" x2="1035" y2="92" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 5"/>
+
+  <!-- Device center -->
+  <circle cx="900" cy="160" r="6" fill="#FAFAFA"/>
+
+  <!-- Peers as glass pills -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#FAFAFA">
+    <rect x="975" y="75" width="120" height="34" rx="17" fill="url(#sheen)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="995" cy="92" r="3" fill="#FAFAFA"/>
+    <text x="1008" y="97">Ghost Fox</text>
+
+    <rect x="740" y="210" width="120" height="34" rx="17" fill="url(#sheen)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="760" cy="227" r="3" fill="#FAFAFA" fill-opacity="0.5"/>
+    <text x="773" y="232">Silent Owl</text>
+  </g>
+</svg>
