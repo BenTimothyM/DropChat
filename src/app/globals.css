@@ -1,0 +1,100 @@
+/*
+ * DropChat - Instant Local P2P Encrypted Chat
+ * Created by Ben Timothy
+ * GitHub: https://github.com/BenTimothyM
+ * Portfolio: https://nneb.is-a.dev/
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --fg: #0a0a0a;
+  --muted: rgba(10, 10, 10, 0.5);
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --border: rgba(0, 0, 0, 0.08);
+  --sheen: rgba(255, 255, 255, 0.9);
+  --orb: rgba(0, 0, 0, 0.06);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.28);
+  --bubble-me: #0a0a0a;
+  --bubble-me-fg: #fafafa;
+  --bubble-peer: rgba(255, 255, 255, 0.55);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --fg: #fafafa;
+  --muted: rgba(250, 250, 250, 0.5);
+  --glass: rgba(20, 20, 20, 0.45);
+  --glass-strong: rgba(12, 12, 12, 0.7);
+  --border: rgba(255, 255, 255, 0.09);
+  --sheen: rgba(255, 255, 255, 0.07);
+  --orb: rgba(255, 255, 255, 0.06);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.95);
+  --bubble-me: #fafafa;
+  --bubble-me-fg: #0a0a0a;
+  --bubble-peer: rgba(255, 255, 255, 0.06);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Soft grayscale light sources give the glass something to refract. */
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(60% 50% at 12% 0%, var(--orb), transparent 70%),
+    radial-gradient(55% 45% at 100% 100%, var(--orb), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(32px) saturate(140%);
+  backdrop-filter: blur(32px) saturate(140%);
+}
+
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--sheen), var(--shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+}
+
+.glass-composer {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--sheen), 0 12px 40px -18px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(32px) saturate(140%);
+  backdrop-filter: blur(32px) saturate(140%);
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 0;
+}
+.chat-scroll {
+  scrollbar-width: none;
+}
