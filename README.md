@@ -1,10 +1,10 @@
+![DropChat banner](public/banner.svg)
 <!--
   DropChat - Instant Local P2P Encrypted Chat
   Created by Ben Timothy
   GitHub: https://github.com/BenTimothyM
   Portfolio: https://nneb.is-a.dev/
 -->
-
 # DropChat
 
 > Instant local P2P encrypted chat. Devices on the same Wi-Fi find each other and chat directly. Messages are end-to-end encrypted and never stored on a server.
