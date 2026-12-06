@@ -73,8 +73,12 @@ export async function encryptMessage(
   plaintext: string
 ): Promise<EncryptedEnvelope> {
   const iv = window.crypto.getRandomValues(new Uint8Array(12));
-  const encoded = new TextEncoder().encode(plaintext);
-  const cipher = await getSubtle().encrypt({ name: "AES-GCM", iv }, sharedKey, encoded);
+  const encoded = toArrayBuffer(new TextEncoder().encode(plaintext));
+  const cipher = await getSubtle().encrypt(
+    { name: "AES-GCM", iv: toArrayBuffer(iv) },
+    sharedKey,
+    encoded
+  );
   return {
     iv: toBase64(iv),
     ciphertext: toBase64(new Uint8Array(cipher)),
@@ -85,10 +89,19 @@ export async function decryptMessage(
   sharedKey: CryptoKey,
   envelope: EncryptedEnvelope
 ): Promise<string> {
-  const iv = fromBase64(envelope.iv);
-  const cipher = fromBase64(envelope.ciphertext);
-  const plain = await getSubtle().decrypt({ name: "AES-GCM", iv }, sharedKey, cipher);
+  const plain = await getSubtle().decrypt(
+    { name: "AES-GCM", iv: fromBase64(envelope.iv) },
+    sharedKey,
+    fromBase64(envelope.ciphertext)
+  );
   return new TextDecoder().decode(plain);
+}
+
+/** Copies bytes into a standalone ArrayBuffer so they satisfy BufferSource in every TypeScript version. */
+function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return copy.buffer as ArrayBuffer;
 }
 
 function toBase64(bytes: Uint8Array): string {
@@ -99,11 +112,12 @@ function toBase64(bytes: Uint8Array): string {
   return window.btoa(binary);
 }
 
-function fromBase64(b64: string): Uint8Array<ArrayBuffer> {
+function fromBase64(b64: string): ArrayBuffer {
   const binary = window.atob(b64);
-  const bytes = new Uint8Array(new ArrayBuffer(binary.length));
+  const buffer = new ArrayBuffer(binary.length);
+  const bytes = new Uint8Array(buffer);
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
   }
-  return bytes;
+  return buffer;
 }
